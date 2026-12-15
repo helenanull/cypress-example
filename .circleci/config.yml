@@ -6,7 +6,7 @@ orbs:
 executors:
   test-executor:
     docker:
-      - image: cypress/browsers:22.19.0
+      - image: cypress/browsers:node-22.19.0-chrome-139.0.7258.154-1-ff-142.0.1-edge-139.0.3405.125-1
 
 jobs:
   lint:
@@ -16,14 +16,21 @@ jobs:
       - run: npm ci
       - run: npm run lint
 
+  regression:
+    executor: test-executor
+    parallelism: 2
+    steps:
+      - checkout
+      - run: node --version
+      - cypress/install
+      - cypress/run-tests:
+          cypress-command: 'npm run cy:ci'
+
 workflows:
   build:
     jobs:
       - lint
-      - cypress/run:
-          executor: test-executor
-          cypress-command: 'npm run cy:ci'
-          parallelism: 2
+      - regression:
           requires:
             - lint
 
@@ -36,7 +43,4 @@ workflows:
               only:
                 - main
     jobs:
-      - cypress/run:
-          executor: test-executor
-          cypress-command: 'npm run cy:ci'
-          parallelism: 2
+      - regression
