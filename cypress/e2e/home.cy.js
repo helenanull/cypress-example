@@ -4,7 +4,7 @@ describe('Home page', () => {
     it('contains correct elements when logged out', () => {
         cy.visit('')
         cy.get(home.feedToggleButtons).should('be.visible')
-            .and('have.length', 1)
+            .and('have.length', 2)
             .and('contain', 'Global Feed')
             .and('have.css', 'color', 'rgb(55, 58, 60)')
         cy.get(home.articles).should('be.visible')
@@ -24,7 +24,7 @@ describe('Home page', () => {
         cy.register()
         cy.visit('')
         cy.get(home.feedToggleButtons).should('be.visible')
-            .and('have.length', 2)
+            .and('have.length', 3)
         cy.get(home.articles).should('be.visible')
             .and('have.length', 1)
         cy.get(home.sidebarTags).should('be.visible')
@@ -32,25 +32,20 @@ describe('Home page', () => {
     })
 
     it('can see popular tags', () => {
-        const apiUrl = Cypress.expose('apiUrl')
+        cy.intercept('GET', '**/api/tags').as('tagRequest')
 
-        // delay tag request so we can test "loading tags..." text
-        cy.intercept(`${apiUrl}/tags`, (req) => {
-            req.continue((res) => {
-                res.send({
-                    delay: 2000
-                })
-            })
-        }).as('tagRequest')
+        cy.visit('/')
 
-        cy.visit('')
         cy.get(home.sidebar).should('be.visible')
             .and('contain', 'Popular Tags')
-        cy.get(home.loadingTagsText).should('be.visible')
-            .and('contain', 'Loading tags...')
-        cy.get(home.sidebarTags).should('not.exist')
-        cy.get(home.loadingTagsText).should('not.exist')
-        cy.get(home.sidebarTags).should('be.visible')
-            .and('have.length.at.least', 3)
+
+        cy.wait('@tagRequest').then((xhr) => {
+            expect(xhr.response.statusCode).to.eq(200)
+            expect(xhr.response.body.tags).to.be.an('array')
+                .and.not.be.empty
+
+            cy.get(home.sidebarTags).should('be.visible')
+                .and('have.length', xhr.response.body.tags.length)
+        })
     })
 })

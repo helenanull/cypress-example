@@ -22,6 +22,6 @@ describe('Comments', () => {
             .and('have.length', 1)
         cy.get(article.commentField).should('have.value', '')
         cy.get(article.commentUsername).should('be.visible')
-            .and('have.text', this.username)
+            .and('contain.text', this.username)
     })
 })

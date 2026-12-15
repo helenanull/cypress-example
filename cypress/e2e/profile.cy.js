@@ -11,10 +11,10 @@ describe('Profile page', () => {
     it('contains correct elements', function () {
         cy.visit(`/profile/${this.username}`)
         cy.get(profile.editProfileButton).should('be.visible')
-            .and('have.attr', 'href', '#/settings')
+            .and('have.attr', 'href', '/settings')
         cy.get(profile.userInfoArea).should('be.visible')
         cy.get(profile.myArticlesTab).should('be.visible')
-            .and('have.css', 'color', 'rgb(92, 184, 92)')
+            .and('have.css', 'color', 'rgb(55, 58, 60)')
         cy.get(profile.favouritedArticlesTab).should('be.visible')
     })
 
@@ -54,12 +54,21 @@ describe('Profile page', () => {
     })
 
     it('can see favorited articles - mock response', function () {
-        // example how to mock favourited articles list
-        cy.intercept(`/api/articles?favorited=${this.username}&&limit=3*`, {
+        cy.intercept({
+            method: 'GET',
+            pathname: '/api/articles',
+            query: {
+                favorited: this.username
+            }
+        }, {
             fixture: 'favorited_list'
-        })
+        }).as('favoritedArticles')
+
         cy.visit(`/profile/${this.username}`)
         cy.get(profile.favouritedArticlesTab).click()
+
+        cy.wait('@favoritedArticles')
+
         cy.get(profile.articles).should('be.visible')
             .and('have.length', 1)
             .and('contain', 'My Cypress article')

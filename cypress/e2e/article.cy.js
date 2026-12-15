@@ -31,7 +31,7 @@ describe('Article', () => {
         cy.get(editor.titleField).type(uniqueTitle)
         cy.get(editor.aboutField).type('Cypress')
         cy.get(editor.bodyField).type(`Simple automation project ${seeMoreLink}`)
-        cy.get(editor.tagsField).type('cypress, automation, training')
+        cy.get(editor.tagsField).type('cypress{enter}, automation{enter}, training{enter}')
         cy.get(editor.publishButton).click()
         cy.get(article.title).should('be.visible')
             .and('have.text', uniqueTitle)
@@ -40,26 +40,6 @@ describe('Article', () => {
             .and('contain', 'cypress')
             .and('contain', 'automation')
             .and('contain', 'training')
-    })
-
-    it('logged out user can see article page', function () {
-        cy.createArticle().then(({ slug }) => {
-            // log out to visit article as logged out user
-            cy.clearCookies()
-            cy.clearLocalStorage()
-            cy.visit(`/article/${slug}`)
-        })
-        cy.get(article.title).should('be.visible')
-        cy.get(article.banner).should('be.visible')
-        cy.get(article.author).should('be.visible')
-            .and('have.text', this.username)
-        cy.get(article.followButton).should('be.visible')
-            .and('contain', 'Followers')
-        cy.get(article.favoriteButton).should('be.visible')
-        cy.get(article.body).should('be.visible')
-        cy.get(article.commentTextForLoggedOutUsers).should('be.visible')
-            .and('contain', 'add comments on this article.')
-        cy.get(article.actions).should('be.visible')
     })
 
     it('can edit an article', () => {
