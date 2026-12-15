@@ -52,7 +52,7 @@ describe('Article', () => {
         cy.get(editor.aboutField).should('be.visible')
             .and('have.value', seeMoreLink)
         cy.get(editor.bodyField).clear()
-            .type(`Test can edit an article. ${seeMoreLink}`)
+        cy.get(editor.bodyField).type(`Test can edit an article. ${seeMoreLink}`)
         cy.get(editor.publishButton).click()
         cy.url().should('contain', '/article/my-post-title-')
         cy.get(article.title).should('be.visible')
