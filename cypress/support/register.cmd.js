@@ -19,18 +19,22 @@ Cypress.Commands.add('register', (authenticate = true) => {
         .then((response) => {
             expect(response.status).to.eq(201)
 
-            const token = response.body.user.token
+            const user = response.body.user
+
+            expect(user.username).to.eq(username)
+            expect(user.email).to.eq(email)
+            expect(user.token).to.be.a('string')
+                .and.not.be.empty
 
             if (authenticate) {
                 cy.visit('/', {
                     onBeforeLoad: function (win) {
-                        win.localStorage.setItem('jwtToken', token)
+                        win.localStorage.setItem('jwtToken', user.token)
                     }
                 })
             }
 
-            cy.log('**user created**')
-            cy.log(`**email: ${email}**`)
+            cy.log(`User created: ${email}`)
         })
         .then(() => ({
             email: email,

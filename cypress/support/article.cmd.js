@@ -3,8 +3,14 @@ Cypress.Commands.add('createArticle', () => {
     const link = 'https://github.com/helenanull/cypress-example'
     const randomPostTitle = `My post title ${Math.random().toString().slice(2, 11)}`
 
-    cy.window()
-        .then(win => win.localStorage.getItem('jwtToken'))
+    return cy.window()
+        .then((win) => {
+            const token = win.localStorage.getItem('jwtToken')
+            expect(token, 'authentication token').to.be.a('string')
+                .and.not.be.empty
+
+            return token
+        })
         .then(token => cy.request({
             url: `${apiUrl}/articles`,
             method: 'POST',
@@ -23,6 +29,7 @@ Cypress.Commands.add('createArticle', () => {
         }))
         .then((response) => {
             expect(response.status).to.eq(201)
+
             return {
                 slug: response.body.article.slug,
                 title: response.body.article.title
