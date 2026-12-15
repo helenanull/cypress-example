@@ -14,8 +14,10 @@ describe('Settings', () => {
 
         cy.get(settings.title).should('be.visible')
             .and('contain', 'Your Settings')
-        cy.get(settings.imageField).clear().type(logoLink)
-        cy.get(settings.usernameField).clear().type(username)
+        cy.get(settings.imageField).clear()
+        cy.get(settings.imageField).type(logoLink)
+        cy.get(settings.usernameField).clear()
+        cy.get(settings.usernameField).type(username)
         cy.get(settings.bioField).type('update settings')
         cy.get(settings.submitButton).click()
         cy.get(header.navbarLinks).should('be.visible')

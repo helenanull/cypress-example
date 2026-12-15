@@ -1,16 +1,23 @@
 {
-  "name": "cypress-example",
-  "version": "1.0.0",
-  "main": "index.js",
-  "scripts": {
-    "cy:open:mob": "cypress open --e2e --browser=chrome --env device=mob",
-    "cy:open:web": "cypress open --e2e --browser=chrome --env device=web",
-    "cy:run:mob": "cypress run --browser=chrome --env device=mob",
-    "cy:run:web": "cypress run --env device=web",
-    "cy:ci": "cypress run --env device=web --record --parallel --browser chrome --headless"
-  },
-  "devDependencies": {
-    "cypress": "^14.3.2",
-    "eslint": "^7.23.0"
-  }
+    "name": "cypress-example",
+    "version": "1.0.0",
+    "main": "index.js",
+    "scripts": {
+        "cy:open:mob": "cypress open --e2e --browser=chrome --env device=mob",
+        "cy:open:web": "cypress open --e2e --browser=chrome --env device=web",
+        "cy:run:mob": "cypress run --browser=chrome --env device=mob",
+        "cy:run:web": "cypress run --env device=web",
+        "cy:ci": "cypress run --env device=web --record --parallel --browser chrome --headless",
+        "lint": "eslint .",
+        "lint:fix": "eslint . --fix"
+    },
+    "devDependencies": {
+        "@eslint/js": "^10.0.1",
+        "@stylistic/eslint-plugin": "^6.1.0",
+        "cypress": "^16.5.1",
+        "eslint": "^10.17.0",
+        "eslint-plugin-chai-friendly": "^1.2.1",
+        "eslint-plugin-cypress": "^7.3.0",
+        "globals": "^17.15.0"
+    }
 }
