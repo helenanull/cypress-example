@@ -1,30 +1,34 @@
 const { defineConfig } = require('cypress')
 
 module.exports = defineConfig({
-    numTestsKeptInMemory: 15,
-    defaultCommandTimeout: 15000,
     expose: {
         apiUrl: 'https://api.realworld.show/api'
     },
     env: {
-        device: 'desktop',
-        email: 'test@test.com',
+        device: 'web',
         password: 'Cypress123'
     },
     retries: {
         runMode: 1,
         openMode: 0
     },
-    userAgent:
-        'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/88.0.4324.190 Safari/537.36',
-    viewportHeight: 768,
     viewportWidth: 1266,
+    viewportHeight: 768,
     e2e: {
-        // We've imported your old cypress plugins here.
-        // You may want to clean this up later by importing these.
+        baseUrl: 'https://demo.realworld.show',
         setupNodeEvents: function (on, config) {
-            return require('./cypress/plugins/index.js')(on, config)
-        },
-        baseUrl: 'https://demo.realworld.show'
+            switch (config.env.device) {
+                case 'mob':
+                    config.viewportWidth = 360
+                    config.viewportHeight = 780
+                    break
+                case 'web':
+                    break
+                default:
+                    throw new Error('Unsupported device. Use mob or web.')
+            }
+
+            return config
+        }
     }
 })
