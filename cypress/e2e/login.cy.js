@@ -11,29 +11,28 @@ describe('Login', () => {
 
             cy.get(login.emailField).type('random@test.com')
             cy.get(login.passwordField).type('random_pass')
-            cy.get(login.signInButton).should('have.text', 'Login').click()
+            cy.get(login.signInButton).should('contain.text', 'Sign in').click()
             cy.get(login.errorMessages).should('be.visible')
-                .and('contain', 'Email not found sign in first')
+                .and('contain', 'credentials invalid')
         })
     })
 
     context('successful', () => {
         beforeEach(() => {
-            // we need a new user
-            cy.register().then((response) => {
+            cy.register(false).then((response) => {
                 cy.wrap(response.email).as('email')
             })
-            // log out - clear cookies and localstorage
-            cy.clearCookies()
-            cy.clearLocalStorage()
+
             cy.visit('/login')
         })
 
         it('can log in', function () {
-            const password = Cypress.env('password')
-
             cy.get(login.emailField).type(this.email)
-            cy.get(login.passwordField).type(password)
+
+            cy.env(['password']).then(({ password }) => {
+                cy.get(login.passwordField).type(password, { log: false })
+            })
+
             cy.get(login.signInButton).click()
             cy.get(header.navbarLinks).should('be.visible')
                 .and('have.length', 4)

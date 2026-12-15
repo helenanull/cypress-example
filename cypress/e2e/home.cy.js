@@ -15,7 +15,7 @@ describe('Home page', () => {
     })
 
     it('contains correct elements when logged in', () => {
-        const apiUrl = Cypress.env('apiUrl')
+        const apiUrl = Cypress.expose('apiUrl')
 
         // mock my feed data
         cy.intercept(`${apiUrl}/articles/feed?limit=10*`, {
@@ -32,7 +32,7 @@ describe('Home page', () => {
     })
 
     it('can see popular tags', () => {
-        const apiUrl = Cypress.env('apiUrl')
+        const apiUrl = Cypress.expose('apiUrl')
 
         // delay tag request so we can test "loading tags..." text
         cy.intercept(`${apiUrl}/tags`, (req) => {

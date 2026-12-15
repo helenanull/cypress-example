@@ -26,21 +26,26 @@ describe('Profile page', () => {
             .and('contain', 'My post title')
     })
 
-    it.only('can see favorited articles', function () {
-        const apiUrl = Cypress.env('apiUrl')
-        const authToken = JSON.parse(window.localStorage.getItem('loggedUser')).headers.Authorization
+    it('can see favorited articles', function () {
+        const apiUrl = Cypress.expose('apiUrl')
+
         // we already test adding favorite from UI in home spec
         // here we can use API to favourite an article and bypass UI
         cy.createArticle().then(({ slug }) => {
-            // add newly created article to favorites
-            cy.request({
-                method: 'POST',
-                url: `${apiUrl}/articles/${slug}/favorite`,
-                headers: {
-                    authorization: `${authToken}`
-                }
+            cy.window().then((win) => {
+                const token = win.localStorage.getItem('jwtToken')
+
+                cy.request({
+                    method: 'POST',
+                    url: `${apiUrl}/articles/${slug}/favorite`,
+                    headers: {
+                        authorization: `Token ${token}`
+                    },
+                    log: false
+                })
             })
         })
+
         cy.visit(`/profile/${this.username}`)
         cy.get(profile.favouritedArticlesTab).click()
         cy.get(profile.articles).should('be.visible')

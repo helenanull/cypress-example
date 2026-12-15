@@ -1,24 +1,26 @@
 Cypress.Commands.add('createArticle', () => {
-    const apiUrl = Cypress.env('apiUrl')
+    const apiUrl = Cypress.expose('apiUrl')
     const link = 'https://github.com/helenanull/cypress-example'
-    const authToken = JSON.parse(window.localStorage.getItem('loggedUser')).headers.Authorization
     const randomPostTitle = `My post title ${Math.random().toString().slice(2, 11)}`
 
-    cy.request({
-        url: `${apiUrl}/articles`,
-        method: 'POST',
-        headers: {
-            authorization: authToken
-        },
-        body: {
-            article: {
-                title: randomPostTitle,
-                description: link,
-                body: `This article is created with Cypress. See code here: ${link}`,
-                tagList: ['cypress', 'simple', 'test-automation']
-            }
-        }
-    })
+    cy.window()
+        .then(win => win.localStorage.getItem('jwtToken'))
+        .then(token => cy.request({
+            url: `${apiUrl}/articles`,
+            method: 'POST',
+            headers: {
+                authorization: `Token ${token}`
+            },
+            body: {
+                article: {
+                    title: randomPostTitle,
+                    description: link,
+                    body: `This article is created with Cypress. See code here: ${link}`,
+                    tagList: ['cypress', 'simple', 'test-automation']
+                }
+            },
+            log: false
+        }))
         .then((response) => {
             expect(response.status).to.eq(201)
             return {

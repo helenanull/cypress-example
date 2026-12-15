@@ -42,7 +42,7 @@ describe('Article', () => {
             .and('contain', 'training')
     })
 
-    it.only('logged out user can see article page', function () {
+    it('logged out user can see article page', function () {
         cy.createArticle().then(({ slug }) => {
             // log out to visit article as logged out user
             cy.clearCookies()
