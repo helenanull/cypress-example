@@ -7,8 +7,6 @@
 >
 > **API:** https://api.realworld.show/api
 
-:woman_student: :man_student: Want to master Cypress test automation? Our hands-on training at **[BigByte Academy](https://bigbyte.academy)** will guide you step-by-step through the process of writing robust tests and help you gain the confidence to tackle any automation project.
-
 ## :goal_net: Goals
 
 - keep it simple - no unnecessary 'custom' abstractions/functions/utils/helpers (use what Cypress provides)
